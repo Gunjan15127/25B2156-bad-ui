@@ -1,0 +1,342 @@
+/* =========================================================
+   BrightnessMAX 9000 — a parody of every bad slider you've
+   ever rage-quit on. Comic Sans is non-negotiable.
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
+  overflow-x: hidden;
+  cursor: help;
+  background: linear-gradient(120deg, #ff00c8, #ffee00, #00f7ff, #ff5e00);
+  background-size: 400% 400%;
+  animation: bg-rage 6s ease infinite;
+}
+
+@keyframes bg-rage {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* The "screen brightness" overlay — this is the actual functional effect */
+#screen-overlay {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 50;
+  /* deliberately slow + bouncy = laggy, overshooting "brightness" feel */
+  transition: opacity 1.4s cubic-bezier(.34, 1.8, .64, 1);
+}
+
+/* ---------------- Marquee of doom ---------------- */
+.marquee-bar {
+  background: repeating-linear-gradient(45deg, #ff0000, #ff0000 10px, #ffff00 10px, #ffff00 20px);
+  color: #000;
+  font-weight: bold;
+  font-size: 1.1rem;
+  padding: 6px 0;
+  border-bottom: 4px dashed #000;
+  position: relative;
+  z-index: 5;
+}
+
+/* ---------------- Fake unskippable ad ---------------- */
+.fake-ad {
+  background: #1a1a1a;
+  color: #00ff6a;
+  border: 3px solid #00ff6a;
+  margin: 10px auto;
+  max-width: 600px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  border-radius: 4px;
+  box-shadow: 0 0 18px rgba(0,255,106,0.7);
+  animation: ad-blink 1.4s steps(2) infinite;
+  position: relative;
+  z-index: 5;
+}
+
+@keyframes ad-blink {
+  50% { box-shadow: 0 0 4px rgba(0,255,106,0.2); }
+}
+
+.fake-ad button {
+  background: #ff0000;
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  padding: 4px 8px;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: not-allowed;
+  flex-shrink: 0;
+}
+
+.fake-ad button:not(:disabled) {
+  cursor: pointer;
+  background: #aa0000;
+}
+
+/* ---------------- Main app card ---------------- */
+.app {
+  position: relative;
+  z-index: 5;
+  max-width: 560px;
+  margin: 30px auto 60px;
+  background: #fffce0;
+  border: 6px ridge #ff00aa;
+  border-radius: 18px;
+  padding: 28px 30px 40px;
+  text-align: center;
+  box-shadow: 0 0 0 4px #00e0ff, 0 0 40px rgba(0,0,0,0.4);
+}
+
+.title {
+  font-size: 2rem;
+  color: #d6006e;
+  text-shadow: 2px 2px 0 #ffe600, -2px -2px 0 #00d2ff;
+  margin: 0 0 4px;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: #444;
+  margin: 0 0 20px;
+  font-style: italic;
+}
+
+/* ---------------- The sun ---------------- */
+.sun-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.sun {
+  font-size: 4.5rem;
+  display: inline-block;
+  filter: drop-shadow(0 0 10px gold);
+  animation: spin var(--spin-duration, 6s) linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg) scale(var(--sun-scale, 1)); }
+  to   { transform: rotate(360deg) scale(var(--sun-scale, 1)); }
+}
+
+/* ---------------- Readout ---------------- */
+.readout-wrap {
+  margin-bottom: 18px;
+}
+
+.readout {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #ff0000;
+  background: #000;
+  display: inline-block;
+  padding: 6px 22px;
+  border-radius: 6px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px #ff0000;
+  min-width: 140px;
+}
+
+.readout-footnote {
+  font-size: 0.7rem;
+  color: #777;
+  margin-top: 4px;
+}
+
+/* ---------------- The "slider" ---------------- */
+.track-wrap {
+  margin: 0 auto 14px;
+  max-width: 420px;
+}
+
+.track {
+  position: relative;
+  height: 34px;
+  background: repeating-linear-gradient(90deg, #333, #333 6px, #555 6px, #555 12px);
+  border: 3px solid #000;
+  border-radius: 20px;
+  margin: 0 6px;
+  overflow: visible;
+}
+
+.fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 50%;
+  background: linear-gradient(90deg, #ffe600, #ff7a00);
+  border-radius: 20px 0 0 20px;
+  transition: width 0.9s cubic-bezier(.45, 1.9, .55, 1);
+}
+
+.handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 46px;
+  height: 46px;
+  font-size: 1.4rem;
+  border-radius: 50%;
+  border: 3px solid #000;
+  background: radial-gradient(circle at 30% 30%, #fff, #ff00c8 80%);
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  touch-action: none;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.4);
+  transition: left 0.35s ease, top 0.35s ease;
+  z-index: 6;
+}
+
+.handle:active {
+  cursor: grabbing;
+}
+
+.track-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: #333;
+  margin-top: 4px;
+  padding: 0 6px;
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: #6a006a;
+  min-height: 1.4em;
+}
+
+/* ---------------- Screen shake punishment ---------------- */
+.shake {
+  animation: shake-it 0.4s;
+}
+
+@keyframes shake-it {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-6px, 3px) rotate(-1deg); }
+  40% { transform: translate(6px, -3px) rotate(1deg); }
+  60% { transform: translate(-4px, 4px) rotate(-1deg); }
+  80% { transform: translate(4px, -4px) rotate(1deg); }
+}
+
+/* ---------------- Modals ---------------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal-overlay.hidden {
+  display: none;
+}
+
+.modal-box {
+  background: #fffce0;
+  border: 6px dashed #ff0000;
+  border-radius: 14px;
+  max-width: 420px;
+  padding: 24px 26px;
+  text-align: left;
+  box-shadow: 0 0 60px rgba(255,0,0,0.6);
+}
+
+.modal-box h2 {
+  margin-top: 0;
+  color: #c40000;
+  text-align: center;
+}
+
+.modal-box ul {
+  font-size: 0.85rem;
+  color: #333;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  margin: 16px 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-row input {
+  width: 20px;
+  height: 20px;
+}
+
+.modal-box button,
+#accept-btn,
+#captcha-confirm {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  font-family: inherit;
+  font-weight: bold;
+  font-size: 1rem;
+  background: #ff00c8;
+  color: #fff;
+  border: 3px solid #000;
+  border-radius: 8px;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.modal-box button:not(:disabled) {
+  cursor: pointer;
+  opacity: 1;
+  background: #00c853;
+}
+
+.modal-box button:not(:disabled):hover {
+  filter: brightness(1.1);
+}
+
+/* ---------------- Confetti ---------------- */
+#confetti-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 200;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -30px;
+  font-size: 1.6rem;
+  animation: confetti-fall linear forwards;
+}
+
+@keyframes confetti-fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0.2;
+  }
+}

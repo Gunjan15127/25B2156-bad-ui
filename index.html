@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>☀️ BrightnessMAX 9000™ — Definitely Not A Bad UI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Mandatory, deliberately broken consent gate -->
+  <div id="terms-modal" class="modal-overlay">
+    <div class="modal-box">
+      <h2>⚠️ TERMS &amp; CONDITIONS ⚠️</h2>
+      <p>By using BrightnessMAX 9000™ you agree to:</p>
+      <ul>
+        <li>Sudden, unflattering flashes of light</li>
+        <li>A slider that does not want to be touched</li>
+        <li>Mild captcha-induced rage, periodically</li>
+        <li>A beeping noise you did not consent to</li>
+        <li>Confetti. So much confetti.</li>
+      </ul>
+      <label class="checkbox-row" id="agree-row">
+        <input type="checkbox" id="agree-checkbox">
+        <span id="checkbox-label">I solemnly agree (click me 3 times — the first two are decoys)</span>
+      </label>
+      <button id="accept-btn" disabled>I Accept, Begrudgingly</button>
+    </div>
+  </div>
+
+  <!-- This is the actual "brightness" effect applied to the whole page -->
+  <div id="screen-overlay"></div>
+
+  <div class="marquee-bar">
+    <marquee id="marquee-text" behavior="scroll" scrollamount="4">Calibrating passive-aggressive commentary engine...</marquee>
+  </div>
+
+  <div id="fake-ad" class="fake-ad">
+    <span>🔥 SPONSORED: Upgrade to BrightnessMAX 9000 PRO+ for only $9.99/month to remove this ad! 🔥</span>
+    <button id="ad-close" disabled>✕ wait (5)</button>
+  </div>
+
+  <main class="app">
+    <h1 class="title">☀️ BrightnessMAX 9000™</h1>
+    <p class="subtitle">The screen brightness control nobody asked for, and everybody will regret.</p>
+
+    <div class="sun-wrap">
+      <div id="sun" class="sun">☀️</div>
+    </div>
+
+    <div class="readout-wrap">
+      <div class="readout" id="readout">~ ?? % ~</div>
+      <div class="readout-footnote">(accuracy not guaranteed)</div>
+    </div>
+
+    <div class="track-wrap">
+      <div id="track" class="track">
+        <div id="fill" class="fill"></div>
+        <button id="handle" class="handle" aria-label="brightness handle">🔘</button>
+      </div>
+      <div class="track-labels">
+        <span>DIM-ish</span>
+        <span>BLINDING</span>
+      </div>
+    </div>
+
+    <div class="hint">
+      <span id="hint-text">Step 1: agree to the terms above. Step 2: regret it.</span>
+    </div>
+  </main>
+
+  <!-- Recurring "are you human" gate -->
+  <div id="captcha-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h2>🤖 ARE YOU STILL HUMAN?</h2>
+      <p>You've adjusted the brightness suspiciously many times. Please verify yourself to continue.</p>
+      <label class="checkbox-row">
+        <input type="checkbox" id="captcha-checkbox">
+        <span>I am a real human person who is definitely allowed to see things</span>
+      </label>
+      <button id="captcha-confirm" disabled>Confirm My Humanity</button>
+    </div>
+  </div>
+
+  <div id="confetti-layer" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
