@@ -31,7 +31,7 @@ Every everyday UI sin is exaggerated into its own gag:
 ## File structure
 
 ```
-bad-brightness-ui/
+25B2156-bad-ui/
 ├── index.html
 ├── style.css
 ├── script.js
